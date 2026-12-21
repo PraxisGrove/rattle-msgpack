@@ -1,0 +1,5 @@
+from RattleGenerated.Prelude use Bool, leb, ℕ
+
+-- Valid MessagePack Timestamp nanosecond field invariant: nanos <= 999999999.
+abbrev pub valid_msgpack_timestamp_nanos : ℕ → Bool
+valid_msgpack_timestamp_nanos nanos = leb nanos 999999999
